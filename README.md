@@ -13,10 +13,35 @@ Stačí prohlížeč. Web funguje bez instalace a bez připojení k internetu.
 ## Vlastní platby
 
 - **Ručně** přidej měsíční nebo roční platby v Kč. Volitelně nastav obvyklý den výplaty. V kalkulačce můžeš pro daný měsíc zadat jiné datum.
-- **Z bankovního výpisu** zkopíruj [prompt](prompt.txt) do agenta nebo LLM a přilož výpis. Před odesláním si přečti [Soukromí dat a trénování AI](#soukromí-dat-a-trénování-ai). Výsledný JSON načti v **Nastavení plateb** a projdi vypnuté kandidáty.
+- **Z bankovního výpisu** přilož výpis do agenta nebo LLM a použij [prompt ke zkopírování](#prompt-ke-zkopírování). Před odesláním si přečti [Soukromí dat a trénování AI](#soukromí-dat-a-trénování-ai).
 - **Pro přenos na jiné zařízení** použij **Stáhnout JSON**. Aplikace změny průběžně ukládá v aktuálním prohlížeči. JSON obsahuje pravidelné platby, obvyklý výplatní den a přepínač investic. Aktuální zůstatek, jednorázový převod a vynechání konkrétních termínů do JSONu nevstupují.
 
 Do kalkulačky zadej disponibilní zůstatek z banky. Platbu, která už je v něm zohledněná, můžeš u konkrétního termínu vynechat. Výhled do výplaty končí dnem před výplatou.
+
+## Prompt ke zkopírování
+
+Přilož výpis a zkopíruj celý blok do chatu s agentem.
+
+```text
+Z přiloženého bankovního výpisu mi připrav konfiguraci pro Výdajový kalendář.
+
+Načti si instrukce přímo z této adresy a postupuj podle nich:
+https://raw.githubusercontent.com/geekmoss/vydajovy-kalendar/main/prompt.txt
+
+Pokud přímé načtení selže, zkus stejný soubor na GitHubu:
+https://github.com/geekmoss/vydajovy-kalendar/blob/main/prompt.txt
+
+Pokud se k instrukcím nedostaneš ani tak, požádej mě o jejich vložení do chatu.
+
+Vrať soubor vydajovy-kalendar.json připravený k importu. Stručně vysvětli,
+které platby mám zkontrolovat a proč. Nakonec mi ukaž, jak výsledek otevřít:
+
+1. Stáhni kalendář z této adresy a rozbal ZIP:
+   https://github.com/geekmoss/vydajovy-kalendar/archive/refs/heads/main.zip
+2. Otevři rozbalený index.html v prohlížeči.
+3. V Nastavení plateb zvol Načíst JSON a vyber vydajovy-kalendar.json.
+4. Projdi vypnuté kandidáty a v kalkulačce zadej zůstatek a datum výplaty.
+```
 
 ## Soukromí dat a trénování AI
 
