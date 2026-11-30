@@ -13,10 +13,18 @@ Stačí prohlížeč. Web funguje bez instalace a bez připojení k internetu.
 ## Vlastní platby
 
 - **Ručně** přidej měsíční nebo roční platby v Kč. Volitelně nastav obvyklý den výplaty. V kalkulačce můžeš pro daný měsíc zadat jiné datum.
-- **Z bankovního výpisu** zkopíruj [prompt](prompt.txt) do agenta nebo LLM a přilož výpis. Pokud ho odesíláš do externí služby, stačí zpravidla datum, částka, měna a popis platby. Výsledný JSON načti v **Nastavení plateb** a projdi vypnuté kandidáty.
+- **Z bankovního výpisu** zkopíruj [prompt](prompt.txt) do agenta nebo LLM a přilož výpis. Před odesláním si přečti [Soukromí dat a trénování AI](#soukromí-dat-a-trénování-ai). Výsledný JSON načti v **Nastavení plateb** a projdi vypnuté kandidáty.
 - **Pro přenos na jiné zařízení** použij **Stáhnout JSON**. Aplikace změny průběžně ukládá v aktuálním prohlížeči. JSON obsahuje pravidelné platby, obvyklý výplatní den a přepínač investic. Aktuální zůstatek, jednorázový převod a vynechání konkrétních termínů do JSONu nevstupují.
 
 Do kalkulačky zadej disponibilní zůstatek z banky. Platbu, která už je v něm zohledněná, můžeš u konkrétního termínu vynechat. Výhled do výplaty končí dnem před výplatou.
+
+## Soukromí dat a trénování AI
+
+**Kalendář a import JSONu běží lokálně v prohlížeči.** Pokud dáš výpis cloudovému agentovi nebo LLM, předáváš ho provozovateli této služby. Před nahráním celého výpisu si u svého tarifu a účtu ověř, zda poskytovatel používá konverzace a přílohy k trénování, jak dlouho je uchovává, kdo k nim může mít přístup a jak je můžeš smazat. Použití pro trénování a dobu uchování ověř zvlášť.
+
+**Můžeš poslat jen upravenou kopii výpisu.** Pro hledání opakovaných plateb obvykle stačí datum, částka, měna a rozpoznatelný obchodník nebo účel platby. Odstraň čísla účtů, jména soukromých osob, zůstatky a interní reference. Pokud chceš skrýt obchodníky, nahraď každého stejným označením napříč celým výpisem, třeba `Obchodník A`. I upravené údaje mohou prozradit něco o tvých výdajích.
+
+Úprava výpisu zabere čas a může snížit přesnost rozpoznání. Když zmizí přesná data, částky nebo vodítka v popisech, agent může pravidelnou platbu přehlédnout nebo sloučit různé platby do jedné. Pokud výpis nechceš předávat cloudové službě, můžeš využít ruční zadání nebo agenta, který výpis zpracuje lokálně.
 
 ## Formát pro agenty
 
