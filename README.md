@@ -4,11 +4,11 @@ Statický kalendář pravidelných plateb a kalkulačka zůstatku do výplaty. U
 
 ## Spuštění
 
-1. Na GitHubu zvol **Code → Download ZIP** a archiv rozbal. Pokud už máš složku projektu, použij ji přímo.
-2. Otevři `index.html` v prohlížeči.
+1. [Stáhni `vydajovy-kalendar.html` z posledního vydání](https://github.com/geekmoss/vydajovy-kalendar/releases/latest/download/vydajovy-kalendar.html).
+2. Otevři stažený soubor v prohlížeči.
 3. V **Nastavení plateb** přidej první platbu nebo zvol **Načíst JSON**. K vyzkoušení použij [fiktivní ukázku](example.config.json).
 
-Stačí prohlížeč. Web funguje bez instalace a bez připojení k internetu.
+Stačí prohlížeč. Web funguje bez instalace a bez připojení k internetu. Při přechodu z předchozího souboru použij export a import JSONu, protože prohlížeč může uchovávat nastavení samostatně pro každý soubor. [Poslední vydání na GitHubu](https://github.com/geekmoss/vydajovy-kalendar/releases/latest)
 
 ## Vlastní platby
 
@@ -36,9 +36,9 @@ Pokud se k instrukcím nedostaneš ani tak, požádej mě o jejich vložení do 
 Vrať soubor vydajovy-kalendar.json připravený k importu. Stručně vysvětli,
 které platby mám zkontrolovat a proč. Nakonec mi ukaž, jak výsledek otevřít:
 
-1. Stáhni kalendář z této adresy a rozbal ZIP:
-   https://github.com/geekmoss/vydajovy-kalendar/archive/refs/heads/main.zip
-2. Otevři rozbalený index.html v prohlížeči.
+1. Stáhni soubor vydajovy-kalendar.html z posledního vydání:
+   https://github.com/geekmoss/vydajovy-kalendar/releases/latest/download/vydajovy-kalendar.html
+2. Otevři stažené HTML v prohlížeči.
 3. V Nastavení plateb zvol Načíst JSON a vyber vydajovy-kalendar.json.
 4. Projdi vypnuté kandidáty a v kalkulačce zadej zůstatek a datum výplaty.
 ```
@@ -58,3 +58,5 @@ Pravidla detekce a formát JSON v1 jsou v [promptu](prompt.txt). [Ukázkový JSO
 ## Úpravy webu
 
 `index.html` je vstupní stránka, `style.css` vzhled a `app.js` výpočty, formuláře a validace JSON. Pro základní kontrolu syntaxe použij `node --check app.js`. Změny ověř v prohlížeči otevřením `index.html` a načtením fiktivní konfigurace.
+
+Příkaz `node build.mjs` bez dalších závislostí vytvoří `dist/vydajovy-kalendar.html`. Před vydáním otevři výsledný soubor přímo v prohlížeči a ověř import, export a stažení vloženého promptu. K vydání přilož vygenerované HTML pod stejným názvem, aby odkaz na poslední vydání fungoval.

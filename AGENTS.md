@@ -3,6 +3,7 @@
 ## Spuštění a ověření
 
 - Projekt je statický a bez závislostí. Vstupní stránku `index.html` lze otevřít přímo v prohlížeči.
+- `node build.mjs` vytvoří samostatný soubor `dist/vydajovy-kalendar.html` s CSS, JavaScriptem a promptem. Při změně způsobu sestavení ověř otevření souboru, import a export JSONu i stažení promptu.
 - Při změnách JavaScriptu spusť `node --check app.js` a ověř dotčený postup v prohlížeči. K ověření importu použij `example.config.json`.
 - Při změně formátu konfigurace aktualizuj společně validaci v `app.js`, formát a ukázku v `prompt.txt` a `example.config.json`.
 
