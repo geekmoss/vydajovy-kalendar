@@ -1,0 +1,25 @@
+{
+  "version": 1,
+  "paydayDay": null,
+  "includeInvestments": true,
+  "payments": [
+    {
+      "id": "internet",
+      "name": "Internet",
+      "amountCents": 44900,
+      "day": 15,
+      "month": null,
+      "enabled": true,
+      "investment": false
+    },
+    {
+      "id": "rocni-clenstvi",
+      "name": "Roční členství",
+      "amountCents": 129900,
+      "day": 4,
+      "month": 9,
+      "enabled": false,
+      "investment": false
+    }
+  ]
+}

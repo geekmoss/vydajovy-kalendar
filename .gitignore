@@ -1,0 +1,11 @@
+/.DS_Store
+/local/
+/*.zip
+/vydajovy-kalendar*.json
+*.csv
+*.tsv
+*.xlsx
+*.xls
+*.ofx
+*.qif
+*.pdf

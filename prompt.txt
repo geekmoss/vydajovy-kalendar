@@ -1,0 +1,49 @@
+Připrav konfiguraci statického výdajového kalendáře z přiloženého bankovního výpisu.
+
+1. Urči formát výpisu. Podle hlaviček a hodnot rozpoznej datum platby, částku, měnu, obchodníka nebo popis a případně stav transakce. Formát data, desetinný oddělovač a způsob označení odchozích plateb ověř z obsahu. Vynech zůstatky, souhrnné řádky, zamítnuté platby a rezervace bez identifikace. Pokud rezervace později vystupuje jako zaúčtovaná platba, započítej ji jednou. U karty preferuj datum nákupu, pokud je uvedené.
+2. Hledej plánované měsíční a roční odchozí platby v Kč. Stejný obchodník s mnoha nepravidelnými nákupy sám o sobě neznamená předplatné. Spojuj přejmenované obchodníky jen při shodě dalších vodítek. Pokud má jeden poskytovatel několik různých záloh či služeb, zachovej je jako samostatné položky. U cizoměnové platby použij skutečně strženou částku v Kč, pokud ji výpis uvádí. Samostatný přepočet měn neodhaduj.
+3. U proměnlivé platby použij medián doložených částek a odhadni obvyklý den platby. Ber v úvahu posun kolem víkendů a neúplné okrajové měsíce. Jisté pravidelné platby nastav enabled na true. Nejisté kandidáty ponech s enabled false a uveď důvod zvlášť. Vynech zrušené služby, potvrzené jednorázové platby a frekvence, které kalendář neumí vyjádřit. U pravidelných investičních převodů nastav investment na true.
+4. Pokud několikrát vidíš jasně identifikovanou výplatu s přibližně stejným dnem v měsíci, použij obvyklý den jako paydayDay. Při nejistotě použij null. Nedávej příjmy do seznamu výdajů.
+5. Vrať čistý soubor vydajovy-kalendar.json v kódování UTF-8. Pokud soubor neumíš vytvořit, dej JSON do samostatného bloku, ze kterého ho lze zkopírovat. Mimo JSON stručně vypiš nejisté kandidáty, odhady a opomenuté položky, které vyžadují ověření. Do konfigurace vlož pouze popisné názvy a plánované termíny a částky. Čísla účtů, jména soukromých osob, referenční čísla, zůstatky ani celé transakce nepřenášej.
+
+Formát v1
+
+- version musí být 1.
+- paydayDay je den v měsíci (celé číslo 1–31) nebo null.
+- includeInvestments je true nebo false. Výchozí návrh je true.
+- payments je seznam položek. Pokud žádnou nedoložíš, použij [].
+- Každá položka má id, name, amountCents, day, month, enabled a investment.
+- id je jedinečné, má nejvýše 64 znaků, začíná malým písmenem a–z nebo číslicí a obsahuje jen malá písmena a–z, číslice a pomlčky.
+- name je neprázdný název do 120 znaků.
+- amountCents je nezáporné celé číslo v haléřích, nejvýše 99999999999. Například 249,90 Kč je 24990.
+- day je celé číslo 1–31. Pokud v daném měsíci tento den chybí, web použije poslední den měsíce.
+- month je null pro měsíční platbu nebo celé číslo 1–12 pro roční platbu.
+- enabled a investment jsou true nebo false.
+
+Fiktivní ukázka
+
+{
+  "version": 1,
+  "paydayDay": null,
+  "includeInvestments": true,
+  "payments": [
+    {
+      "id": "internet",
+      "name": "Internet",
+      "amountCents": 44900,
+      "day": 15,
+      "month": null,
+      "enabled": true,
+      "investment": false
+    },
+    {
+      "id": "rocni-clenstvi",
+      "name": "Roční členství",
+      "amountCents": 129900,
+      "day": 4,
+      "month": 9,
+      "enabled": false,
+      "investment": false
+    }
+  ]
+}

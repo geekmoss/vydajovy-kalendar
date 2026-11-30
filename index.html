@@ -1,0 +1,113 @@
+<!doctype html>
+<html lang="cs">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Kalendář pravidelných plateb a odhad zůstatku do výplaty.">
+  <title>Výdajový kalendář</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <header class="masthead">
+    <div class="shell brand"><span class="brand-icon" aria-hidden="true"></span> Výdajový kalendář</div>
+  </header>
+
+  <main class="shell">
+    <section class="intro">
+      <h1>Výhled do výplaty</h1>
+      <p>Co ještě odejde z účtu a kolik zbude na běžné výdaje.</p>
+    </section>
+
+    <div class="workspace">
+      <aside class="scenario panel" aria-labelledby="scenario-title">
+        <h2 id="scenario-title">Kalkulačka</h2>
+        <form id="scenario">
+          <label for="balance">Disponibilní zůstatek</label>
+          <div class="money-field"><input id="balance" type="text" inputmode="decimal" autocomplete="off" placeholder="Zadej částku"><span aria-hidden="true">Kč</span></div>
+          <label for="transfer">Poslat hned pryč</label>
+          <div class="money-field"><input id="transfer" type="text" inputmode="decimal" autocomplete="off" value="0"><span aria-hidden="true">Kč</span></div>
+          <div class="date-fields">
+            <div><label for="start">Stav ke dni</label><input id="start" type="date"></div>
+            <div><label for="payday">Příští výplata</label><input id="payday" type="date"></div>
+          </div>
+          <p class="field-note">Výhled končí den před výplatou. Obvyklý výplatní den můžeš uložit v nastavení.</p>
+          <label class="check-row"><input id="investments" type="checkbox" checked> Započítat investice</label>
+          <p id="input-message" class="input-message" role="status" hidden></p>
+        </form>
+        <p class="scenario-note">Zadej zůstatek, který banka uvádí jako dostupný. Platby, které už v něm jsou, můžeš v kalendáři vynechat.</p>
+      </aside>
+
+      <div class="overview">
+        <section class="summary" aria-label="Rozpočet do výplaty" aria-live="polite">
+          <div class="metric primary"><span>Na život do výplaty</span><strong id="remaining">—</strong><small id="remaining-note">Zadej disponibilní zůstatek</small></div>
+          <div class="metric"><span>Plánované platby</span><strong id="scheduled">—</strong><small id="scheduled-note"></small></div>
+          <div class="metric"><span>Na den</span><strong id="daily">—</strong><small id="days"></small></div>
+        </section>
+
+        <section class="calendar panel" aria-labelledby="calendar-title">
+          <div class="calendar-head">
+            <div><h2 id="calendar-title">Kalendář plateb</h2><p id="period"></p></div>
+            <button id="edit" class="button" type="button">Nastavení plateb</button>
+          </div>
+          <div class="views" role="group" aria-label="Období kalendáře">
+            <button type="button" data-view="payday" aria-pressed="false">Do výplaty</button>
+            <button type="button" data-view="month" aria-pressed="true">30 dní</button>
+          </div>
+          <div id="timeline"></div>
+          <div id="period-total" class="period-total" role="status" hidden>
+            <span>Výdaje za období</span>
+            <strong id="period-amount"></strong>
+          </div>
+        </section>
+      </div>
+    </div>
+
+    <footer>Kalkulačka i import pracují přímo v prohlížeči.</footer>
+  </main>
+
+  <dialog id="editor" aria-labelledby="editor-title">
+    <div class="editor-head">
+      <h2 id="editor-title">Nastavení plateb</h2>
+      <button id="close-editor" type="button" class="button">Hotovo</button>
+    </div>
+    <div class="config-tools">
+      <button id="import-config" type="button" class="button">Načíst JSON</button>
+      <button id="export-config" type="button" class="button">Stáhnout JSON</button>
+      <input id="config-file" type="file" accept=".json,application/json" hidden>
+    </div>
+    <p id="config-message" class="field-note" role="status"></p>
+    <details class="config-help">
+      <summary>Jak připravit konfiguraci z bankovního výpisu</summary>
+      <p>Stáhni prompt a zkopíruj ho do agenta nebo LLM. Přilož výpis, ideálně jen sloupce s datem, částkou, měnou a popisem platby. Výsledný JSON načti tlačítkem výše.</p>
+      <a href="prompt.txt" download>Stáhnout prompt s ukázkou JSON</a>
+    </details>
+    <div class="payday-setting">
+      <label for="payday-day">Obvyklý den výplaty</label>
+      <input id="payday-day" type="number" min="1" max="31" placeholder="—" aria-describedby="payday-note">
+      <p id="payday-note" class="field-note">Volitelné. Konkrétní datum v kalkulačce má přednost.</p>
+    </div>
+    <div class="rule-heading">
+      <h3>Pravidelné platby</h3>
+      <button id="add-rule" type="button" class="button">Přidat platbu</button>
+    </div>
+    <form id="rule-form" class="rule-form" hidden>
+      <label>Název<input id="rule-name" type="text" maxlength="120" required></label>
+      <label>Částka v Kč<input id="rule-amount" type="text" inputmode="decimal" required></label>
+      <label>Opakování<select id="rule-frequency"><option value="monthly">Měsíčně</option><option value="yearly">Ročně</option></select></label>
+      <label>Den v měsíci<input id="rule-day" type="number" min="1" max="31" required></label>
+      <label id="rule-month-field" hidden>Měsíc<select id="rule-month"></select></label>
+      <div class="rule-flags">
+        <label class="check-row"><input id="rule-enabled" type="checkbox" checked> Započítat platbu</label>
+        <label class="check-row"><input id="rule-investment" type="checkbox"> Je to investice</label>
+      </div>
+      <div class="config-tools">
+        <button type="submit" class="button">Uložit platbu</button>
+        <button id="cancel-rule" type="button" class="button">Zrušit úpravu</button>
+      </div>
+    </form>
+    <div id="rules"></div>
+    <p id="storage-note" class="field-note">Uložené platby a vynechané termíny zůstávají v tomto prohlížeči. JSON obsahuje platby a nastavení výplaty.</p>
+  </dialog>
+</body>
+</html>
